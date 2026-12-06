@@ -42,6 +42,10 @@ from autopilot.gateways.sec import (
     SecRateLimitError,
     SecServerError,
 )
+from autopilot.gateways.splits import (
+    SplitConfirmer,
+    YFinanceSplitGateway,
+)
 
 __all__ = [
     "BudgetGuard",
@@ -73,5 +77,7 @@ __all__ = [
     "SecNotFoundError",
     "SecRateLimitError",
     "SecServerError",
+    "SplitConfirmer",
+    "YFinanceSplitGateway",
     "select_llm_provider",
 ]

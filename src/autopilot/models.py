@@ -248,10 +248,17 @@ class DetectedSplit:
     confirmation_status: str
     split_date: str | None = None
     applied: bool = False
+    from_period: str | None = None
+    to_period: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize split record to a dictionary."""
-        return asdict(self)
+        data = asdict(self)
+        if data.get("from_period") is None:
+            data.pop("from_period", None)
+        if data.get("to_period") is None:
+            data.pop("to_period", None)
+        return data
 
 
 @dataclass(frozen=True, slots=True)

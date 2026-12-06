@@ -1,4 +1,20 @@
 {
+  "APH|2026-Q2->2026-Q3": {
+    "confirmation_status": "CONFIRMED",
+    "confirmed_factor": 2.0,
+    "expected_factor": 2.0,
+    "from_period": "2026-Q2",
+    "split_date": "2026-09-03",
+    "to_period": "2026-Q3"
+  },
+  "CRWD|2026-Q2->2026-Q3": {
+    "confirmation_status": "CONFIRMED",
+    "confirmed_factor": 4.0,
+    "expected_factor": 4.0,
+    "from_period": "2026-Q2",
+    "split_date": "2026-07-02",
+    "to_period": "2026-Q3"
+  },
   "CURX": {
     "confirmation_status": "UNCONFIRMED",
     "expected_factor": 2.0,
@@ -14,10 +30,34 @@
     "expected_factor": 3.0,
     "split_date": null
   },
+  "MLI|2026-Q2->2026-Q3": {
+    "confirmation_status": "CONFIRMED",
+    "confirmed_factor": 2.0,
+    "expected_factor": 2.0,
+    "from_period": "2026-Q2",
+    "split_date": "2026-07-01",
+    "to_period": "2026-Q3"
+  },
+  "MNST|2026-Q2->2026-Q3": {
+    "confirmation_status": "CONFIRMED",
+    "confirmed_factor": 2.0,
+    "expected_factor": 2.0,
+    "from_period": "2026-Q2",
+    "split_date": "2026-08-11",
+    "to_period": "2026-Q3"
+  },
   "PSIG": {
     "confirmation_status": "UNCONFIRMED",
     "expected_factor": 5.0,
     "split_date": null
+  },
+  "SFBS|2026-Q2->2026-Q3": {
+    "confirmation_status": "CONFIRMED",
+    "confirmed_factor": 2.0,
+    "expected_factor": 2.0,
+    "from_period": "2026-Q2",
+    "split_date": "2026-08-21",
+    "to_period": "2026-Q3"
   },
   "SLNH": {
     "confirmation_status": "UNCONFIRMED",

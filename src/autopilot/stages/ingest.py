@@ -31,9 +31,6 @@ from pathlib import Path
 
 from sec_13f_analyzer import (
     COVER_PAGE_TOTALS,
-    bulk_insert_holdings,
-    create_schema,
-    detect_splits,
     get_connection,
     map_cusips,
     map_sectors,
@@ -43,9 +40,9 @@ from sec_13f_analyzer import (
 )
 
 from autopilot.gateways.sec import SecGateway
+from autopilot.gateways.splits import SplitConfirmer, YFinanceSplitGateway
 from autopilot.models import (
     AmendmentApplied,
-    DetectedSplit,
     Filing,
     FundReconciliation,
     IngestResult,
@@ -55,6 +52,11 @@ from autopilot.models import (
 )
 from autopilot.policies import compute_lookback_periods, compute_previous_period
 from autopilot.settings import Settings
+from autopilot.splits import (
+    apply_multi_period_splits,
+    detect_splits_multi_period,
+    insert_holdings_without_resplit,
+)
 from autopilot.stages.base import Stage, StageError, StageResult
 from autopilot.stages.detect import DetectStage, _resolve_sec_gateway
 from autopilot.state import StateStore
@@ -123,10 +125,12 @@ class IngestStage(Stage):
         settings: Settings | None = None,
         sec_gateway: SecGateway | None = None,
         state_store: StateStore | None = None,
+        split_gateway: SplitConfirmer | None = None,
     ) -> None:
         self._settings = settings or Settings()
         self._sec_gateway = sec_gateway
         self._state_store = state_store
+        self._split_gateway = split_gateway
 
     def _resolve_period_filings(
         self,
@@ -330,42 +334,23 @@ class IngestStage(Stage):
             )
         )
 
-        splits_df = detect_splits(df, split_cache_path=str(split_cache_path))
-        detected_splits: list[DetectedSplit] = []
-        confirmed_splits: list[DetectedSplit] = []
-        unconfirmed_splits: list[DetectedSplit] = []
-
-        if not splits_df.empty:
-            for row in splits_df.to_dict("records"):
-                status_str = str(row.get("confirmation_status", "UNCONFIRMED"))
-                is_confirmed = status_str == "CONFIRMED"
-                split_rec = DetectedSplit(
-                    cusip=str(row["cusip"]),
-                    ticker=str(row["ticker"]) if row.get("ticker") else None,
-                    company_name=str(row["company_name"]) if row.get("company_name") else None,
-                    split_factor=float(row["split_factor"]),
-                    split_type=str(row["split_type"]),
-                    detection_source=str(row["detection_source"]),
-                    confirmation_status=status_str,
-                    split_date=str(row["split_date"]) if row.get("split_date") else None,
-                    applied=is_confirmed,
-                )
-                detected_splits.append(split_rec)
-                if is_confirmed:
-                    confirmed_splits.append(split_rec)
-                else:
-                    unconfirmed_splits.append(split_rec)
+        split_gw = self._split_gateway or YFinanceSplitGateway(cache_path=split_cache_path)
+        detected_splits, confirmed_splits, unconfirmed_splits = detect_splits_multi_period(
+            df,
+            split_gateway=split_gw,
+            split_cache_path=split_cache_path,
+        )
+        adjusted_df = apply_multi_period_splits(df, confirmed_splits)
 
         # Fresh database at data/autopilot.db
         db_path.parent.mkdir(parents=True, exist_ok=True)
         if db_path.exists():
             db_path.unlink()
 
-        create_schema(db_path=str(db_path))
-        bulk_insert_holdings(
-            df,
-            db_path=str(db_path),
-            split_cache_path=str(split_cache_path),
+        insert_holdings_without_resplit(
+            adjusted_df,
+            db_path=db_path,
+            funds_map=self._settings.funds,
         )
 
         reconciliations: list[FundReconciliation] = []

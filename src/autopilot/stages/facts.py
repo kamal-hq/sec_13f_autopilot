@@ -269,6 +269,8 @@ class FactsStage(Stage):
                         confirmation_status=str(s["confirmation_status"]),
                         split_date=s.get("split_date"),
                         applied=bool(s.get("applied", True)),
+                        from_period=s.get("from_period"),
+                        to_period=s.get("to_period"),
                     )
                     for s in (raw_ing.get("confirmed_splits") or [])
                 ]
@@ -285,6 +287,8 @@ class FactsStage(Stage):
                         confirmation_status=str(s["confirmation_status"]),
                         split_date=s.get("split_date"),
                         applied=bool(s.get("applied", False)),
+                        from_period=s.get("from_period"),
+                        to_period=s.get("to_period"),
                     )
                     for s in (raw_ing.get("unconfirmed_splits") or [])
                 ]
@@ -1542,10 +1546,13 @@ class FactsStage(Stage):
         # --- I. Data-Quality Facts (`kind="quality"`) ---
         conf_splits_sorted = sorted(
             conf_splits,
-            key=lambda s: (str(s.ticker or s.cusip), s.cusip),
+            key=lambda s: (str(s.ticker or s.cusip), str(s.to_period or ""), s.cusip),
         )
+        unconf_splits_for_period = [
+            s for s in unconf_splits if s.to_period in (None, resolved_period)
+        ]
         unconf_splits_sorted = sorted(
-            unconf_splits,
+            unconf_splits_for_period,
             key=lambda s: (str(s.ticker or s.cusip), s.cusip),
         )
         amds_sorted = sorted(amds, key=lambda a: (a.fund_name, a.accession))
@@ -1581,26 +1588,58 @@ class FactsStage(Stage):
             )
         )
 
+        conf_tok_counts: dict[str, int] = {}
+        for sp in conf_splits_sorted:
+            tok_key = normalize_fact_id_token(sp.ticker or sp.cusip)
+            conf_tok_counts[tok_key] = conf_tok_counts.get(tok_key, 0) + 1
+
+        seen_conf_ids: set[str] = set()
         for sp in conf_splits_sorted:
             sp_tok = normalize_fact_id_token(sp.ticker or sp.cusip)
+            id_tok = sp_tok
+            if (
+                conf_tok_counts.get(sp_tok, 0) > 1
+                and sp.to_period
+                and sp.to_period != resolved_period
+            ):
+                id_tok = f"{sp_tok}_{normalize_fact_id_token(sp.to_period)}"
+            fact_id = f"quality.split.{id_tok}.confirmed"
+            if fact_id in seen_conf_ids and sp.to_period:
+                fact_id = (
+                    f"quality.split.{sp_tok}_{normalize_fact_id_token(sp.to_period)}.confirmed"
+                )
+            seen_conf_ids.add(fact_id)
+
+            extra_conf = [
+                "CONFIRMED",
+                sp.split_type,
+                sp.split_date or "",
+                sp.company_name or "",
+            ]
+            if sp.from_period and sp.to_period:
+                extra_conf.append(f"{sp.from_period}->{sp.to_period}")
+
             facts.append(
                 _make_fact(
-                    f"quality.split.{sp_tok}.confirmed",
+                    fact_id,
                     "quality",
                     round(sp.split_factor, 4),
                     resolved_period,
                     _source_tag("detect_splits", cusip=sp.cusip, ticker=sp.ticker or sp.cusip),
                     unit="ratio",
-                    extra_displays=[
-                        "CONFIRMED",
-                        sp.split_type,
-                        sp.split_date or "",
-                        sp.company_name or "",
-                    ],
+                    extra_displays=extra_conf,
                 )
             )
         for sp in unconf_splits_sorted:
             sp_tok = normalize_fact_id_token(sp.ticker or sp.cusip)
+            extra_unconf = [
+                "UNCONFIRMED",
+                sp.split_type,
+                "skipped",
+                sp.company_name or "",
+            ]
+            if sp.from_period and sp.to_period:
+                extra_unconf.append(f"{sp.from_period}->{sp.to_period}")
             facts.append(
                 _make_fact(
                     f"quality.split.{sp_tok}.unconfirmed",
@@ -1609,12 +1648,7 @@ class FactsStage(Stage):
                     resolved_period,
                     _source_tag("detect_splits", cusip=sp.cusip, ticker=sp.ticker or sp.cusip),
                     unit="ratio",
-                    extra_displays=[
-                        "UNCONFIRMED",
-                        sp.split_type,
-                        "skipped",
-                        sp.company_name or "",
-                    ],
+                    extra_displays=extra_unconf,
                 )
             )
         for amd in amds_sorted:
