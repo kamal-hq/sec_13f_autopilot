@@ -231,8 +231,16 @@ autopilot --period 2026-Q2 --provider gemini
      ```bash
      $env:RUN_LIVE_GEMINI="1"
      $env:GEMINI_API_KEY="your-gemini-api-key"
-     pytest tests/live/test_gemini_smoke.py -v
+     pytest -m live tests/live/test_gemini_smoke.py -v
      ```
+
+---
+
+## Human Review Gate (Pull Request Preview)
+
+Every quarterly run opens a pull request containing the deterministic QoQ diff summary, the offline validation audit across rules R1–R9, stage execution metrics, and a mandatory human reviewer checklist before anything merges to `main` (preview from Replay PR #1 for `2026-Q2`):
+
+![Quarterly 13F Autopilot PR Review Gate](docs/images/pr_review_gate.png)
 
 ---
 

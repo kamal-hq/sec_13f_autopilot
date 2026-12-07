@@ -27,7 +27,7 @@ def test_gemini_live_smoke() -> None:
     assert settings.has_gemini_key, "GEMINI_API_KEY must be set in environment"
 
     provider = GeminiProvider(settings)
-    result = provider.generate("Reply with OK", max_output_tokens=10)
+    result = provider.generate("Reply with OK", max_output_tokens=128)
 
     assert result.text.strip()
     assert result.prompt_tokens > 0
