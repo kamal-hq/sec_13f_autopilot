@@ -1,0 +1,28 @@
+{
+  "issues": [
+    {
+      "expected": "Entity binding swap: fact for 'Temasek Holdings' bound to 'CalPERS'",
+      "line": 39,
+      "rule_id": "R4",
+      "severity": "ERROR",
+      "snippet": "Discretionary convergence analysis tracks collective allocations from CalPERS and Temasek Holdings across shared holdings. Micron Technology Inc experienced discretionary additions totaling `$1.34B [discretionary.MU.dollars_added]` across `2 [discretionary.MU.funds_buying]` funds, with CalPERS adding `$1.32B [discretionary.MU.CALPERS.dollars_added]` and Temasek Holdings adding `$28.70M [discretionary.MU.TEMASEK_HOLDINGS.dollars_added]`. Intel Corp saw `$667.03M [discretionary.INTC.dollars_added]` added across `2 [discretionary.INTC.funds_buying]` funds, comprising `$224.08M [discretionary.INTC.CALPERS.dollars_added]` from CalPERS and `$442.95M [discretionary.INTC.TEMASEK_HOLDINGS.dollars_added]` from Temasek Holdings. Credo Technology Group Holding attracted `$95.22M [discretionary.CRDO.dollars_added]` across `2 [discretionary.CRDO.funds_buying]` funds, with `$10.62M [discretionary.CRDO.CALPERS.dollars_added]` from CalPERS and `$84.60M [discretionary.CRDO.TEMASEK_HOLDINGS.dollars_added]` from Temasek Holdings. Cisco Sys Inc registered `$96.49M [discretionary.CSCO.dollars_added]` from `2 [discretionary.CSCO.funds_buying]` funds, split between `$82.69M [discretionary.CSCO.CALPERS.dollars_added]` (CalPERS) and `$13.80M [discretionary.CSCO.TEMASEK_HOLDINGS.dollars_added]` (Temasek Holdings)."
+    },
+    {
+      "expected": "Entity binding swap: fact for 'Temasek Holdings' bound to 'CalPERS'",
+      "line": 39,
+      "rule_id": "R4",
+      "severity": "ERROR",
+      "snippet": "Discretionary convergence analysis tracks collective allocations from CalPERS and Temasek Holdings across shared holdings. Micron Technology Inc experienced discretionary additions totaling `$1.34B [discretionary.MU.dollars_added]` across `2 [discretionary.MU.funds_buying]` funds, with CalPERS adding `$1.32B [discretionary.MU.CALPERS.dollars_added]` and Temasek Holdings adding `$28.70M [discretionary.MU.TEMASEK_HOLDINGS.dollars_added]`. Intel Corp saw `$667.03M [discretionary.INTC.dollars_added]` added across `2 [discretionary.INTC.funds_buying]` funds, comprising `$224.08M [discretionary.INTC.CALPERS.dollars_added]` from CalPERS and `$442.95M [discretionary.INTC.TEMASEK_HOLDINGS.dollars_added]` from Temasek Holdings. Credo Technology Group Holding attracted `$95.22M [discretionary.CRDO.dollars_added]` across `2 [discretionary.CRDO.funds_buying]` funds, with `$10.62M [discretionary.CRDO.CALPERS.dollars_added]` from CalPERS and `$84.60M [discretionary.CRDO.TEMASEK_HOLDINGS.dollars_added]` from Temasek Holdings. Cisco Sys Inc registered `$96.49M [discretionary.CSCO.dollars_added]` from `2 [discretionary.CSCO.funds_buying]` funds, split between `$82.69M [discretionary.CSCO.CALPERS.dollars_added]` (CalPERS) and `$13.80M [discretionary.CSCO.TEMASEK_HOLDINGS.dollars_added]` (Temasek Holdings)."
+    },
+    {
+      "expected": "Entity binding swap: fact for 'Temasek Holdings' bound to 'CalPERS'",
+      "line": 39,
+      "rule_id": "R4",
+      "severity": "ERROR",
+      "snippet": "Discretionary convergence analysis tracks collective allocations from CalPERS and Temasek Holdings across shared holdings. Micron Technology Inc experienced discretionary additions totaling `$1.34B [discretionary.MU.dollars_added]` across `2 [discretionary.MU.funds_buying]` funds, with CalPERS adding `$1.32B [discretionary.MU.CALPERS.dollars_added]` and Temasek Holdings adding `$28.70M [discretionary.MU.TEMASEK_HOLDINGS.dollars_added]`. Intel Corp saw `$667.03M [discretionary.INTC.dollars_added]` added across `2 [discretionary.INTC.funds_buying]` funds, comprising `$224.08M [discretionary.INTC.CALPERS.dollars_added]` from CalPERS and `$442.95M [discretionary.INTC.TEMASEK_HOLDINGS.dollars_added]` from Temasek Holdings. Credo Technology Group Holding attracted `$95.22M [discretionary.CRDO.dollars_added]` across `2 [discretionary.CRDO.funds_buying]` funds, with `$10.62M [discretionary.CRDO.CALPERS.dollars_added]` from CalPERS and `$84.60M [discretionary.CRDO.TEMASEK_HOLDINGS.dollars_added]` from Temasek Holdings. Cisco Sys Inc registered `$96.49M [discretionary.CSCO.dollars_added]` from `2 [discretionary.CSCO.funds_buying]` funds, split between `$82.69M [discretionary.CSCO.CALPERS.dollars_added]` (CalPERS) and `$13.80M [discretionary.CSCO.TEMASEK_HOLDINGS.dollars_added]` (Temasek Holdings)."
+    }
+  ],
+  "period": "2026-Q3",
+  "status": "FAIL",
+  "total_checks": 1405
+}

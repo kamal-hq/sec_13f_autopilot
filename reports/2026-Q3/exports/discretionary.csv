@@ -1,0 +1,12 @@
+period,ticker,company_name,cusip,sector,funds_buying,dollars_added,fund_type_breakdown,funds,fund_dollars_added
+2026-Q3,MU,MICRON TECHNOLOGY INC,595112103,Technology,2,1344803626,"Public Pension Fund: 1, Sovereign Wealth Fund: 1",CalPERS; Temasek Holdings,CalPERS:1316107432; Temasek Holdings:28696194
+2026-Q3,INTC,INTEL CORP,458140100,Technology,2,667027624,"Public Pension Fund: 1, Sovereign Wealth Fund: 1",CalPERS; Temasek Holdings,CalPERS:224075056; Temasek Holdings:442952568
+2026-Q3,MSCI,MSCI INC,55354G100,Industrials,2,161601232,"Public Pension Fund: 1, Sovereign Wealth Fund: 1",CalPERS; Temasek Holdings,CalPERS:19058868; Temasek Holdings:142542364
+2026-Q3,ISRG,INTUITIVE SURGICAL INC,46120E602,Healthcare,2,123764753,"Public Pension Fund: 1, Sovereign Wealth Fund: 1",CalPERS; Temasek Holdings,CalPERS:95493396; Temasek Holdings:28271357
+2026-Q3,TJX,TJX COS INC NEW,872540109,Consumer Discretionary,2,120158650,"Public Pension Fund: 1, Sovereign Wealth Fund: 1",CalPERS; Temasek Holdings,CalPERS:106777345; Temasek Holdings:13381304
+2026-Q3,CSCO,CISCO SYS INC,17275R102,Technology,2,96488358,"Public Pension Fund: 1, Sovereign Wealth Fund: 1",CalPERS; Temasek Holdings,CalPERS:82689869; Temasek Holdings:13798489
+2026-Q3,CRDO,CREDO TECHNOLOGY GROUP HOLDI,G25457105,Technology,2,95216274,"Public Pension Fund: 1, Sovereign Wealth Fund: 1",CalPERS; Temasek Holdings,CalPERS:10616055; Temasek Holdings:84600219
+2026-Q3,ATAT,ATOUR LIFESTYLE HLDGS LTD,04965M106,Consumer Discretionary,2,19660661,"Public Pension Fund: 1, Sovereign Wealth Fund: 1",CalPERS; Temasek Holdings,CalPERS:6354017; Temasek Holdings:13306644
+2026-Q3,TEM,TEMPUS AI INC,88023B103,Technology,2,12173534,"Public Pension Fund: 1, Sovereign Wealth Fund: 1",CalPERS; Temasek Holdings,CalPERS:9411047; Temasek Holdings:2762487
+2026-Q3,CHYM,CHIME FINL INC,16935C109,Financials,2,12037896,"Public Pension Fund: 1, Sovereign Wealth Fund: 1",CalPERS; Temasek Holdings,CalPERS:10545870; Temasek Holdings:1492026
+2026-Q3,PCOR,PROCORE TECHNOLOGIES INC,74275K108,Technology,2,4076880,"Public Pension Fund: 1, Sovereign Wealth Fund: 1",CalPERS; Temasek Holdings,CalPERS:1779633; Temasek Holdings:2297247
