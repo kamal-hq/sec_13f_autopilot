@@ -1,0 +1,62 @@
+{
+  "baseline_period": "2026-Q2",
+  "diff_path": "reports/2026-Q3/diff.md",
+  "export_files": [
+    "reports/2026-Q3/exports/signals.csv",
+    "reports/2026-Q3/exports/discretionary.csv",
+    "reports/2026-Q3/exports/new_to_sample.csv",
+    "reports/2026-Q3/exports/fund_summary.csv"
+  ],
+  "facts_count": 291,
+  "facts_count_by_kind": {
+    "coverage": 19,
+    "diff": 23,
+    "discretionary": 44,
+    "fund": 49,
+    "limit": 6,
+    "market": 16,
+    "metadata": 2,
+    "new_to_sample": 10,
+    "quality": 21,
+    "sector": 61,
+    "signal": 40
+  },
+  "facts_path": "reports/2026-Q3/facts.json",
+  "generated_at": "2026-12-25T10:59:19.370874+00:00",
+  "llm": {
+    "attempts": 3,
+    "final_status": "fallback_after_failed_validation",
+    "latency_ms": 14427.38,
+    "llm_mode": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "output_tokens": 6132,
+    "prompt_tokens": 48072,
+    "total_tokens": 54204,
+    "validation_failures_per_rule": {
+      "R4": 9,
+      "R9": 1
+    }
+  },
+  "llm_mode": "gemini",
+  "llm_status": "fallback_after_failed_validation",
+  "mode_label": "standard",
+  "period": "2026-Q3",
+  "published_files": [
+    "reports/2026-Q3/final.md",
+    "reports/2026-Q3/final_cited.md",
+    "reports/2026-Q3/validation_report.md",
+    "reports/2026-Q3/diff.md",
+    "reports/2026-Q3/run.json"
+  ],
+  "replay": false,
+  "stage": "facts",
+  "stage_seconds": {
+    "detect": 6.282,
+    "facts": 4.078,
+    "ingest": 30.168,
+    "narrate": 14.503,
+    "review": 0.0,
+    "validate": 0.007
+  },
+  "state_committed": true
+}

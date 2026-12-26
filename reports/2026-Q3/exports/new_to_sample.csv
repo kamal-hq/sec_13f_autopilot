@@ -1,0 +1,6 @@
+period,ticker,company_name,cusip,sector,funds_buying,dollars_added,fund_type_breakdown,funds
+2026-Q3,SKHY,SK HYNIX INC-ADR,78392B206,Unknown,3,233786896,"Hedge Fund: 2, Sovereign Wealth Fund: 1",Bridgewater Associates; Temasek Holdings; Two Sigma Investments
+2026-Q3,FRNM,FREENOME INC,35661P100,Unknown,3,20931594,Hedge Fund: 3,Citadel Advisors; Renaissance Technologies; Two Sigma Investments
+2026-Q3,LIME,NEUTRON HOLDINGS INC,64125S104,Unknown,3,15901655,Hedge Fund: 3,Citadel Advisors; Renaissance Technologies; Two Sigma Investments
+2026-Q3,REAX,REAL REMAX GROUP INC,776105108,Unknown,3,15402744,Hedge Fund: 3,Citadel Advisors; Renaissance Technologies; Two Sigma Investments
+2026-Q3,OGG,OSISKO GOLD GROUP INC,68827X105,Unknown,3,8024744,Hedge Fund: 3,Citadel Advisors; Renaissance Technologies; Two Sigma Investments
