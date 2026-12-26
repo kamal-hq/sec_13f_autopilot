@@ -250,7 +250,8 @@ Generated deterministically from `metrics/history.jsonl` via `autopilot metrics 
 
 | Period | Mode | Model | Attempts | Validation Failures | Stage Seconds | Edit Ratio | Review Minutes | Manual Baseline | Time Saved |
 | :--- | :--- | :--- | :---: | :--- | ---: | ---: | ---: | ---: | ---: |
-| 2026-Q2 | none | deterministic-template | 0 | 0 | 0.00s | 0.0000 | not measured yet | not measured yet | not measured yet |
+| 2026-Q2 | none | deterministic-template | 0 | 0 | 0.00s | 0.0000 | not measured yet | 20.9 min | not measured yet |
+| 2026-Q3 | gemini | gemini-3.5-flash-lite | 3 | R4:9, R9:1 | 55.04s | 0.0000 | 4.1 min | 20.9 min | 80.4% |
 
 ---
 
